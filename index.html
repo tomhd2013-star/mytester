@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cydia Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-frame">
+        <header class="status-bar">
+            <span class="carrier">Cydia Demo</span>
+            <span class="time" id="status-time"></span>
+            <span class="battery">100%</span>
+        </header>
+        <main>
+            <section class="hero">
+                <h1>Cydia Demo</h1>
+                <p class="subtitle">Explore how Cydia looks and feels without jailbreaking your device.</p>
+                <button id="exploreBtn" class="primary-btn">Explore Packages</button>
+            </section>
+            <section class="segmented-control" role="tablist" aria-label="Sections">
+                <button class="segment active" data-target="featured" role="tab" aria-selected="true">Featured</button>
+                <button class="segment" data-target="changes" role="tab" aria-selected="false">Changes</button>
+                <button class="segment" data-target="sources" role="tab" aria-selected="false">Sources</button>
+                <button class="segment" data-target="search" role="tab" aria-selected="false">Search</button>
+            </section>
+            <section id="featured" class="content-panel active" role="tabpanel">
+                <div class="card">
+                    <h2>Top Tweaks</h2>
+                    <ul class="package-list" id="featured-list"></ul>
+                </div>
+                <div class="card info">
+                    <h3>What is this?</h3>
+                    <p>This is a <strong>demo experience</strong> designed to mimic the look and feel of Cydia. Nothing here modifies your device.</p>
+                </div>
+            </section>
+            <section id="changes" class="content-panel" role="tabpanel" aria-hidden="true">
+                <div class="card">
+                    <h2>Recent Updates</h2>
+                    <ul class="package-list" id="changes-list"></ul>
+                </div>
+            </section>
+            <section id="sources" class="content-panel" role="tabpanel" aria-hidden="true">
+                <div class="card">
+                    <h2>Sources</h2>
+                    <p>Browse demo repositories you would normally add in Cydia.</p>
+                    <ul class="source-list" id="sources-list"></ul>
+                </div>
+            </section>
+            <section id="search" class="content-panel" role="tabpanel" aria-hidden="true">
+                <div class="card search-card">
+                    <label for="searchInput" class="sr-only">Search packages</label>
+                    <input type="search" id="searchInput" placeholder="Search packages" />
+                </div>
+                <ul class="package-list" id="search-results"></ul>
+            </section>
+        </main>
+        <footer class="tab-bar">
+            <button class="tab active" data-target="featured">
+                <span class="icon">★</span>
+                <span class="label">Featured</span>
+            </button>
+            <button class="tab" data-target="changes">
+                <span class="icon">⟳</span>
+                <span class="label">Changes</span>
+            </button>
+            <button class="tab" data-target="sources">
+                <span class="icon">☰</span>
+                <span class="label">Sources</span>
+            </button>
+            <button class="tab" data-target="search">
+                <span class="icon">🔍</span>
+                <span class="label">Search</span>
+            </button>
+        </footer>
+    </div>
+    <template id="package-template">
+        <li class="package-item">
+            <div class="package-main">
+                <h4 class="package-name"></h4>
+                <p class="package-desc"></p>
+            </div>
+            <span class="package-badge"></span>
+        </li>
+    </template>
+    <script src="script.js" defer></script>
+</body>
+</html>
